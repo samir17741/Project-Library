@@ -1,0 +1,134 @@
+/*
+===================================
+1. أنماط عامة
+===================================
+*/
+body {
+    font-family: Arial, sans-serif;
+    background-color: #FFFFFF; /* خلفية بيضاء */
+    color: #333333;
+    margin: 0;
+    padding: 0;
+    direction: rtl; /* دعم اللغة العربية */
+}
+
+/*
+===================================
+2. قسم الترحيب (index.html)
+===================================
+*/
+.hero-section {
+    text-align: center;
+    padding: 50px 20px;
+    background-color: #f0f0f0; /* خلفية فاتحة للقسم الترحيبي */
+}
+
+.hero-section h1 {
+    color: #006400; /* أخضر داكن */
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+/*
+===================================
+3. قسم عرض الكتب والبطاقات (index.html)
+===================================
+*/
+.books-catalog {
+    /* استخدام CSS Grid لتنظيم عرض بطاقات الكتب */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 40px 50px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.book-card {
+    background-color: #FFFFFF;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.book-card img {
+    width: 100%;
+    max-width: 200px;
+    height: auto;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+.book-card h3 {
+    color: #006400;
+}
+
+.book-card .rating {
+    color: #FFD700; /* ذهبي للنجوم */
+    font-size: 1.2em;
+    margin: 10px 0;
+}
+
+/* زر قراءة الكتاب (يستخدم class="read-btn" في HTML) */
+.read-btn {
+    display: inline-block;
+    background-color: #006400;
+    color: #FFFFFF;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.read-btn:hover {
+    background-color: #004d00;
+}
+
+/*
+===================================
+4. تنسيقات صفحة القراءة (read-book.html)
+===================================
+*/
+.book-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background-color: #f0f0f0;
+    border-bottom: 2px solid #006400;
+}
+
+.book-header h1 {
+    color: #006400;
+    margin: 0;
+    font-size: 1.8em;
+}
+
+/* زر العودة (يستخدم class="back-btn" في HTML) */
+.back-btn {
+    background-color: #006400;
+    color: #FFFFFF;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.back-btn:hover {
+    background-color: #004d00;
+}
+
+/* منطقة القراءة الفعلية */
+.reading-area {
+    max-width: 900px; /* عرض مريح للعين */
+    margin: 40px auto;
+    padding: 20px;
+    line-height: 1.8; /* تباعد أسطر ممتاز للقراءة الطويلة */
+    font-size: 20px; /* حجم خط كبير وواضح */
+    text-align: justify;
+}

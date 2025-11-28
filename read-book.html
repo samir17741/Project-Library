@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحة قراءة الكتاب</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="book-header">
+        <h1>عنوان الكتاب غير متوفر</h1> 
+        <a href="index.html" class="back-btn">العودة إلى المكتبة</a>
+    </header>
+
+    <section class="reading-area">
+        <p>هذا نص وهمي لتمثيل محتوى الكتاب. يتميز هذا التصميم بحجم خط كبير ومريح للعينين وتباعد مناسب بين الأسطر لجعل تجربة القراءة ممتعة وغير مرهقة. هذا الجزء هو المحتوى الفعلي الذي سيقرأه المستخدم بعد اختيار الكتاب من الصفحة الرئيسية.</p>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+        <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</p>
+    </section>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // قراءة عنوان الكتاب من رابط الصفحة (URL)
+            const urlParams = new URLSearchParams(window.location.search);
+            const bookTitle = urlParams.get('title'); // يبحث عن 'title' في الرابط
+
+            const titleElement = document.querySelector('.book-header h1');
+
+            if (bookTitle) {
+                // تحديث العنوان بالاسم الذي تم تمريره
+                titleElement.textContent = decodeURIComponent(bookTitle);
+            } else {
+                // في حالة فشل الربط أو فتح الصفحة مباشرة
+                titleElement.textContent = 'عنوان الكتاب غير متوفر';
+            }
+        });
+    </script>
+</body>
+</html>
